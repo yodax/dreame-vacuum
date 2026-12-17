@@ -616,29 +616,6 @@ class DreameVacuumDreameHomeCloudProtocol:
                             self._client.connect_timeout = 10
                             self._client.disable_logger()
                             host_name = f"{self._strings[91]}{self._region or self._country}{self._strings[0]}"
-                            resolved_ip = None
-                            s = self._strings
-                            try:
-                                response = requests.get(
-                                    f"https://{s[92]}{s[95]}",
-                                    params={
-                                        s[100]: (ts := int(time.time())),
-                                        s[93]: host_name,
-                                        "type": "1",
-                                        s[101]: s[96],
-                                        s[94]: s[99],
-                                        s[98]: hashlib.sha256(f"{s[97]}{ts}{host_name}{s[99]}".encode()).hexdigest(),
-                                    },
-                                    timeout=3,
-                                )
-                                if response.status_code == 200:
-                                    for answer in reversed(response.json().get(s[102], [])):
-                                        if answer.get("type") == 1:
-                                            resolved_ip = answer["data"]
-                                            break
-                            except Exception:
-                                pass
-                            self._client._resolved_ip = resolved_ip
                             self._client.connect(host_name, port=int(host[1]), keepalive=60)
                             self._client.loop_start()
                         except Exception as ex:
